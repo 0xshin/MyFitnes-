@@ -30,6 +30,7 @@ let activeSession = null; // { planCode, startTimeMs, logs: { [exId]: { sets: [{
 let workoutTimerInterval = null;
 let restTimerInterval = null;
 let restRemaining = 0;
+let activeExerciseTimer = null; // { exId, setIdx, remaining, intervalId }
 
 // ---------- Storage ----------
 function loadState() {
@@ -324,20 +325,36 @@ function renderTodayTab() {
 
     let setsHtml = '';
     if (isSessionActive && exLog) {
+      const isTimed = ex.unit === 'sec';
       setsHtml = `<div class="sets-container">` +
-        exLog.sets.map((s, idx) => `
+        exLog.sets.map((s, idx) => {
+          const isRunning = activeExerciseTimer && activeExerciseTimer.exId === exId && activeExerciseTimer.setIdx === idx;
+          const timerBtnHtml = !s.done && isTimed
+            ? (isRunning
+                ? `<button class="set-start-btn running" data-action="stop-ex-timer" data-ex="${exId}" data-set="${idx}">■ Stop</button>`
+                : `<button class="set-start-btn" data-action="start-ex-timer" data-ex="${exId}" data-set="${idx}">▶ Mulai</button>`)
+            : '';
+
+          const inputOrCountdownHtml = isRunning
+            ? `<span class="ex-countdown-pill" id="ex-countdown-${exId}-${idx}">${activeExerciseTimer.remaining} detik</span>`
+            : `<input type="number" class="set-input" min="0" value="${s.value}"
+                data-ex="${exId}" data-set="${idx}" ${s.done ? 'disabled' : ''} />
+               <span class="set-unit">${ex.unitLabel}</span>`;
+
+          return `
           <div class="set-row">
             <span class="set-label">Set ${idx + 1}</span>
             <div class="set-input-wrap">
-              <input type="number" class="set-input" min="0" value="${s.value}"
-                data-ex="${exId}" data-set="${idx}" ${s.done ? 'disabled' : ''} />
-              <span class="set-unit">${ex.unitLabel}</span>
+              ${inputOrCountdownHtml}
             </div>
-            <button class="set-check-btn ${s.done ? 'done' : ''}" data-action="toggle-set" data-ex="${exId}" data-set="${idx}">
-              ${s.done ? '✓ Selesai' : 'Selesai'}
-            </button>
-          </div>
-        `).join('') +
+            <div class="set-actions">
+              ${timerBtnHtml}
+              <button class="set-check-btn ${s.done ? 'done' : ''}" data-action="toggle-set" data-ex="${exId}" data-set="${idx}">
+                ${s.done ? '✓ Selesai' : 'Selesai'}
+              </button>
+            </div>
+          </div>`;
+        }).join('') +
       `</div>`;
     }
 
@@ -397,6 +414,7 @@ function cancelWorkout() {
   if (!activeSession) return;
   activeSession = null;
   clearInterval(workoutTimerInterval);
+  stopExerciseTimer();
   stopRestTimer();
   renderTodayTab();
   showToast('Sesi dibatalkan.');
@@ -404,6 +422,7 @@ function cancelWorkout() {
 
 function finishWorkout() {
   if (!activeSession) return;
+  stopExerciseTimer();
   const durationSec = Math.max(1, Math.floor((Date.now() - activeSession.startTimeMs) / 1000));
   const plan = WORKOUT_PLANS[activeSession.planCode];
 
@@ -524,6 +543,55 @@ function stopRestTimer() {
   els.restTimerCard.classList.add('hidden');
 }
 
+// ---------- Timed Exercise Countdown (Plank & Mountain Climber) ----------
+function stopExerciseTimer() {
+  if (activeExerciseTimer) {
+    clearInterval(activeExerciseTimer.intervalId);
+    activeExerciseTimer = null;
+  }
+}
+
+function startExerciseTimer(exId, setIdx) {
+  if (!activeSession) return;
+  const setObj = activeSession.logs[exId]?.sets[setIdx];
+  if (!setObj || setObj.done) return;
+
+  const duration = Math.max(1, Number(setObj.value) || 0);
+  stopExerciseTimer();
+  stopRestTimer();
+
+  activeExerciseTimer = {
+    exId,
+    setIdx,
+    remaining: duration,
+    intervalId: null
+  };
+
+  renderTodayTab();
+
+  activeExerciseTimer.intervalId = setInterval(() => {
+    if (!activeExerciseTimer || !activeSession) {
+      stopExerciseTimer();
+      return;
+    }
+
+    activeExerciseTimer.remaining--;
+    const pill = document.getElementById(`ex-countdown-${exId}-${setIdx}`);
+    if (pill) {
+      pill.textContent = `${Math.max(0, activeExerciseTimer.remaining)} detik`;
+    }
+
+    if (activeExerciseTimer.remaining <= 0) {
+      stopExerciseTimer();
+      setObj.done = true;
+      playBeep();
+      startRestTimer(REST_SECONDS);
+      renderTodayTab();
+      showToast(`${EXERCISES[exId].name} Set ${setIdx + 1} selesai!`);
+    }
+  }, 1000);
+}
+
 // ---------- Exercise List Click & Input Delegation ----------
 els.todayExerciseList.addEventListener('input', (e) => {
   if (!e.target.classList.contains('set-input') || !activeSession) return;
@@ -539,10 +607,26 @@ els.todayExerciseList.addEventListener('click', (e) => {
     return;
   }
 
+  const startTimerBtn = e.target.closest('[data-action="start-ex-timer"]');
+  if (startTimerBtn && activeSession) {
+    startExerciseTimer(startTimerBtn.dataset.ex, Number(startTimerBtn.dataset.set));
+    return;
+  }
+
+  const stopTimerBtn = e.target.closest('[data-action="stop-ex-timer"]');
+  if (stopTimerBtn && activeSession) {
+    stopExerciseTimer();
+    renderTodayTab();
+    return;
+  }
+
   const checkBtn = e.target.closest('[data-action="toggle-set"]');
   if (checkBtn && activeSession) {
     const exId = checkBtn.dataset.ex;
     const setIdx = Number(checkBtn.dataset.set);
+    if (activeExerciseTimer && activeExerciseTimer.exId === exId && activeExerciseTimer.setIdx === setIdx) {
+      stopExerciseTimer();
+    }
     const setObj = activeSession.logs[exId].sets[setIdx];
     setObj.done = !setObj.done;
 

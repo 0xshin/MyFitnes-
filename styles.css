@@ -651,6 +651,43 @@ h1, h2, h3, h4, p {
   color: var(--text-muted);
 }
 
+.set-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.set-start-btn {
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.set-start-btn.running {
+  background: var(--amber);
+  color: #0f172a;
+}
+
+.ex-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 800;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .set-check-btn {
   padding: 8px 12px;
   border-radius: 8px;
