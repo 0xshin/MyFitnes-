@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f8fafc" />
+  <title>MyFitnes — Progressive Home Workout</title>
+  <link rel="icon" type="image/png" href="My Fitnes Fitness App Icon.png" />
+  <link rel="apple-touch-icon" href="My Fitnes Fitness App Icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <img src="My Fitnes Fitness App Icon.png" alt="MyFitnes Logo" class="brand-logo" />
+        <div>
+          <h1 class="app-title">MyFitnes</h1>
+          <p class="app-subtitle" id="headerDate">Memuat jadwal...</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnThemeToggle" aria-label="Ganti Tema" title="Ganti Tema (Light / Dark)">
+          <svg id="themeIconSun" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" aria-label="Pengaturan" title="Pengaturan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      <!-- TAB 1: HARI INI (Dashboard) -->
+      <section class="tab-view active" id="view-today">
+        <!-- Quick Consistency Stats -->
+        <div class="stats-row">
+          <div class="stat-pill">
+            <span class="stat-label">Total Sesi</span>
+            <span class="stat-value" id="statTotalWorkouts">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Streak</span>
+            <span class="stat-value" id="statStreak">0 hari</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Konsistensi</span>
+            <span class="stat-value" id="statConsistency">0%</span>
+          </div>
+        </div>
+
+        <!-- Monday Weight Check-in Banner (shown on Mondays if not logged today, or quick weight card) -->
+        <div class="card weight-banner hidden" id="mondayWeightBanner">
+          <div class="weight-banner-header">
+            <div>
+              <span class="badge badge-amber">Check-in Senin</span>
+              <h3>Catat Berat Badan Sebelum Mulai</h3>
+              <p class="muted-text">Pantau progres penurunan lemak tubuh setiap awal minggu.</p>
+            </div>
+          </div>
+          <form class="inline-weight-form" id="mondayWeightForm">
+            <div class="input-with-unit">
+              <input type="number" step="0.1" min="25" max="300" id="mondayWeightInput" placeholder="Contoh: 72.5" required />
+              <span class="unit">kg</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Berat</button>
+          </form>
+        </div>
+
+        <!-- Today's Workout Hero Card -->
+        <div class="card hero-card" id="todayHeroCard">
+          <div class="hero-top">
+            <div>
+              <span class="badge" id="todayTypeBadge">Latihan A</span>
+              <h2 class="hero-title" id="todayTitle">Sesi Kekuatan & Pembakaran Lemak</h2>
+              <p class="hero-desc" id="todaySubtitle">5 gerakan tanpa alat • Jeda 60 detik antar set</p>
+            </div>
+            <div class="hero-status-icon" id="todayStatusBadge"></div>
+          </div>
+
+          <!-- Workout Controls (Start / Active Timer / Finish) -->
+          <div class="workout-controls" id="workoutControls">
+            <button class="btn btn-primary btn-lg btn-block" id="btnStartWorkout">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Mulai Latihan Sekarang
+            </button>
+          </div>
+
+          <!-- Active Session Bar (hidden until workout starts) -->
+          <div class="active-session-bar hidden" id="activeSessionBar">
+            <div class="timer-display">
+              <span class="timer-label">Durasi Latihan</span>
+              <span class="timer-value" id="workoutElapsed">00:00</span>
+            </div>
+            <div class="active-actions">
+              <button class="btn btn-ghost btn-sm" id="btnCancelWorkout">Batal</button>
+              <button class="btn btn-success btn-sm" id="btnFinishWorkout">Selesai Latihan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rest Timer Floating/Inline Card -->
+        <div class="card rest-timer-card hidden" id="restTimerCard">
+          <div class="rest-timer-left">
+            <div class="rest-pulse"></div>
+            <div>
+              <span class="rest-label">Istirahat Antar Set</span>
+              <div class="rest-countdown" id="restCountdown">01:00</div>
+            </div>
+          </div>
+          <div class="rest-timer-actions">
+            <button class="btn btn-ghost btn-xs" id="btnAddRest">+15d</button>
+            <button class="btn btn-outline btn-xs" id="btnSkipRest">Lewati</button>
+          </div>
+        </div>
+
+        <!-- Exercise List for Today -->
+        <div class="section-header">
+          <h3>Daftar Gerakan Hari Ini</h3>
+          <button class="text-btn" id="btnSwitchDayPreview">Lihat Hari Lain</button>
+        </div>
+        <div class="exercise-list" id="todayExerciseList">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- TAB 2: JADWAL MINGGUAN -->
+      <section class="tab-view" id="view-schedule">
+        <div class="section-header">
+          <h2>Jadwal Mingguan</h2>
+          <span class="muted-text">Siklus A / B Berkelanjutan</span>
+        </div>
+        <div class="schedule-grid" id="weeklyScheduleList">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="card info-card">
+          <h4>Aturan Progresif Otomatis</h4>
+          <ul class="rules-list">
+            <li><strong>Squat, Push-up, Glute Bridge, Reverse Lunge, Bird Dog, Dead Bug:</strong> +1 repetisi setiap sesi berhasil.</li>
+            <li><strong>Plank &amp; Mountain Climber:</strong> +2 detik setiap sesi berhasil.</li>
+            <li><strong>Jeda antar set:</strong> 1 menit (60 detik) untuk pemulihan optimal.</li>
+            <li><strong>Tanpa batas waktu:</strong> Progres terus berjalan selama Anda konsisten.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB 3: PROGRES & BERAT BADAN -->
+      <section class="tab-view" id="view-progress">
+        <div class="section-header">
+          <h2>Progres Kekuatan &amp; Berat</h2>
+        </div>
+
+        <!-- Weight Tracker Card -->
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Grafik Berat Badan</h3>
+              <p class="muted-text">Input rutin setiap Senin sebelum latihan</p>
+            </div>
+            <button class="btn btn-outline btn-xs" id="btnOpenWeightModal">+ Catat Berat</button>
+          </div>
+          <div class="weight-summary-row" id="weightSummaryRow">
+            <div>
+              <span class="mini-label">Terakhir</span>
+              <strong id="latestWeightVal">— kg</strong>
+            </div>
+            <div>
+              <span class="mini-label">Perubahan</span>
+              <strong id="deltaWeightVal">—</strong>
+            </div>
+            <div>
+              <span class="mini-label">Total Catatan</span>
+              <strong id="countWeightVal">0</strong>
+            </div>
+          </div>
+          <div class="chart-container" id="weightChartContainer">
+            <!-- SVG Chart rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Strength Progression Chart -->
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Perkembangan Kekuatan</h3>
+              <p class="muted-text">Target &amp; pencapaian aktual per gerakan</p>
+            </div>
+          </div>
+          <div class="select-row">
+            <select id="strengthExerciseSelect" class="form-select">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div class="chart-container" id="strengthChartContainer">
+            <!-- SVG Chart rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Current Progression Targets Table -->
+        <div class="card">
+          <h3>Target Saat Ini (Semua Gerakan)</h3>
+          <div class="targets-list" id="allTargetsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RIWAYAT LATIHAN -->
+      <section class="tab-view" id="view-history">
+        <div class="section-header">
+          <h2>Riwayat Latihan</h2>
+          <span class="muted-text" id="historyCountLabel">0 sesi</span>
+        </div>
+        <div class="history-list" id="historyList">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (iOS-style tab bar) -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button class="nav-item active" data-tab="view-today">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Hari Ini</span>
+      </button>
+      <button class="nav-item" data-tab="view-schedule">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Jadwal</span>
+      </button>
+      <button class="nav-item" data-tab="view-progress">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>Progres</span>
+      </button>
+      <button class="nav-item" data-tab="view-history">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>Riwayat</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: ONBOARDING (Standard vs Custom Initial Reps & Sets) -->
+  <div class="modal-backdrop hidden" id="onboardingModal">
+    <div class="modal-sheet modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-green">Selamat Datang</span>
+          <h2>Atur Target Awal Latihan</h2>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text mb-12">Pilih untuk mengikuti panduan pemula standar atau sesuaikan set dan repetisi awal sesuai kemampuan Anda.</p>
+
+        <div class="mode-selector">
+          <label class="mode-option">
+            <input type="radio" name="setupMode" value="standard" checked />
+            <div class="mode-card">
+              <strong>Ikuti Panduan Standar</strong>
+              <span>Rekomendasi pemula (2 set, progres bertahap otomatis)</span>
+            </div>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="setupMode" value="custom" />
+            <div class="mode-card">
+              <strong>Custom Target Awal</strong>
+              <span>Atur sendiri jumlah set &amp; repetisi/durasi awal</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="custom-targets-editor hidden" id="customTargetsEditor">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-block" id="btnSaveOnboarding">Mulai Program Saya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PANDUAN GERAKAN & VIDEO -->
+  <div class="modal-backdrop hidden" id="guideModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="guideBadge">Panduan Gerakan</span>
+          <h2 id="guideTitle">Squat</h2>
+        </div>
+        <button class="icon-btn" id="btnCloseGuide" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-video-box" id="guideVideoBox">
+          <div class="video-wrapper" id="guideVideoWrapper">
+            <!-- YouTube embed injected when opened -->
+          </div>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="video-external-link" id="guideVideoLink">
+            Buka video tutorial di YouTube ↗
+          </a>
+        </div>
+
+        <div class="guide-cues">
+          <h4>Langkah &amp; Teknik yang Benar</h4>
+          <ol id="guideStepsList"></ol>
+          <div class="guide-tip" id="guideTipBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CATAT BERAT BADAN -->
+  <div class="modal-backdrop hidden" id="weightModal">
+    <div class="modal-sheet modal-sm">
+      <div class="modal-header">
+        <h2>Catat Berat Badan</h2>
+        <button class="icon-btn" id="btnCloseWeightModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="modalWeightForm" class="modal-body">
+        <div class="form-group">
+          <label for="modalWeightDate">Tanggal</label>
+          <input type="date" id="modalWeightDate" required />
+        </div>
+        <div class="form-group">
+          <label for="modalWeightValue">Berat Badan (kg)</label>
+          <input type="number" step="0.1" min="25" max="300" id="modalWeightValue" placeholder="70.5" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Simpan Catatan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PENGATURAN & BACKUP -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Pengaturan</h2>
+        <button class="icon-btn" id="btnCloseSettings" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body settings-body">
+        <div class="setting-item">
+          <div>
+            <strong>Tema Tampilan</strong>
+            <p class="muted-text">Pilih mode terang atau gelap</p>
+          </div>
+          <select id="themeSelect" class="form-select select-compact">
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+            <option value="auto">Ikuti Sistem</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Suara Timer Istirahat</strong>
+            <p class="muted-text">Bunyi bip saat jeda 60 detik selesai</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleSound" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Ubah Target Awal / Custom</strong>
+            <p class="muted-text">Sesuaikan ulang set &amp; repetisi saat ini</p>
+          </div>
+          <button class="btn btn-outline btn-xs" id="btnOpenCustomTargets">Ubah</button>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Simulasi Hari (Testing)</strong>
+            <p class="muted-text">Pratinjau tampilan jadwal hari tertentu</p>
+          </div>
+          <select id="previewDaySelect" class="form-select select-compact">
+            <option value="auto">Hari Ini (Otomatis)</option>
+            <option value="1">Senin (Latihan A)</option>
+            <option value="2">Selasa (Latihan B)</option>
+            <option value="3">Rabu (Istirahat)</option>
+            <option value="4">Kamis (Latihan A)</option>
+            <option value="5">Jumat (Latihan B)</option>
+            <option value="6">Sabtu (Latihan Ringan)</option>
+            <option value="0">Minggu (Istirahat)</option>
+          </select>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="backup-actions">
+          <button class="btn btn-outline btn-block" id="btnExportData">Ekspor Data (JSON)</button>
+          <label class="btn btn-outline btn-block file-btn">
+            Impor Data (JSON)
+            <input type="file" id="inputImportData" accept="application/json" hidden />
+          </label>
+          <button class="btn btn-danger-outline btn-block" id="btnResetData">Reset Semua Progres</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: WORKOUT SUMMARY -->
+  <div class="modal-backdrop hidden" id="summaryModal">
+    <div class="modal-sheet modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-green">Sesi Selesai!</span>
+          <h2>Ringkasan Latihan</h2>
+        </div>
+        <button class="icon-btn" id="btnCloseSummary" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="summaryModalBody">
+        <!-- Populated by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-block" id="btnDoneSummary">Mantap!</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
